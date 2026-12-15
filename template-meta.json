@@ -3,5 +3,6 @@
   "short_name": "URL Shortener",
   "description": "Self-hosted short links, custom aliases, click analytics and a private API",
   "category": "Other",
-  "image": "https://raw.githubusercontent.com/YOURLS/YOURLS/1.10.6/images/yourls-logo.svg"
+  "image": "https://raw.githubusercontent.com/YOURLS/YOURLS/1.10.6/images/yourls-logo.svg",
+  "id": "6b2c1eee-34e5-487b-b626-40af04109dc8"
 }
