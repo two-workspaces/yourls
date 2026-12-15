@@ -34,6 +34,10 @@ The private MariaDB 11.4 service keeps links, settings and click data on its vol
 
 The wrapper uses the official `yourls:1.10.6-apache` image and the built-in installation functions. Apache denies access to the installer and configuration files. The template enforces private mode and limits Apache to 12 workers. MariaDB has a 64 MiB InnoDB buffer pool. Railway checks `/health.txt`. A setup notice explains invalid variables or database setup failures. Correct the settings and redeploy.
 
+**Memory and cost.** With 0.5 GB or 1 GB per service, repeated redirects, login pages and stats checks used roughly 55 MiB for YOURLS and 110 MiB for MariaDB. Allow about $2 per month for memory at that level, plus CPU, storage and network traffic. A busy link or a large click history can raise usage.
+
+**Visitor addresses.** Apache reads the visitor address from Railway's edge so statistics can distinguish visitors. The Apache access log omits query strings. Follow your privacy policy when collecting click data.
+
 ## Why Deploy YOURLS on Railway?
 
 Railway manages the HTTPS endpoint, private database network and persistent volumes. Use a single replica per volume.
