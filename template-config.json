@@ -1,0 +1,138 @@
+{
+  "buckets": {},
+  "services": {
+    "0f3764a3-6e5b-41d8-aec3-ab6d0767c063": {
+      "icon": "https://raw.githubusercontent.com/YOURLS/YOURLS/1.10.6/images/yourls-logo.svg",
+      "name": "YOURLS",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/yourls",
+        "rootDirectory": null
+      },
+      "deploy": {
+        "healthcheckPath": "/health.txt",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/var/www/html/user/plugins"
+      },
+      "volumeMounts": {
+        "0fda4379-2154-43a4-8bbc-68c1eeee36a2": {
+          "mountPath": "/var/www/html/user/plugins"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Web port. Keep this in sync with the public domain.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "600",
+          "description": "Allow time for database setup on the first start.",
+          "isOptional": false
+        },
+        "YOURLS_SITE": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Public origin for short links, with HTTPS and no trailing slash.",
+          "isOptional": false
+        },
+        "YOURLS_USER": {
+          "defaultValue": "admin",
+          "description": "Sign in at /admin/ with this username.",
+          "isOptional": false
+        },
+        "YOURLS_PASS": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated login password. Rotate this and the cookie key together.",
+          "isOptional": false
+        },
+        "YOURLS_COOKIEKEY": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Secret used for sessions and API signatures. Rotating invalidates both.",
+          "isOptional": false
+        },
+        "YOURLS_DB_HOST": {
+          "defaultValue": "${{MariaDB.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Private MariaDB host.",
+          "isOptional": false
+        },
+        "YOURLS_DB_NAME": {
+          "defaultValue": "${{MariaDB.MARIADB_DATABASE}}",
+          "description": "Database name.",
+          "isOptional": false
+        },
+        "YOURLS_DB_USER": {
+          "defaultValue": "${{MariaDB.MARIADB_USER}}",
+          "description": "MariaDB user.",
+          "isOptional": false
+        },
+        "YOURLS_DB_PASS": {
+          "defaultValue": "${{MariaDB.MARIADB_PASSWORD}}",
+          "description": "MariaDB password.",
+          "isOptional": false
+        }
+      }
+    },
+    "daa5e49b-3f29-4fb7-a90c-f42fd7744cec": {
+      "icon": "https://raw.githubusercontent.com/docker-library/docs/master/mariadb/logo.png",
+      "name": "MariaDB",
+      "build": {},
+      "deploy": {
+        "startCommand": "docker-entrypoint.sh mariadbd --datadir=/var/lib/mysql/data --innodb-buffer-pool-size=64M --max-connections=30 --key-buffer-size=8M --performance-schema=OFF",
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/var/lib/mysql"
+      },
+      "source": {
+        "image": "mariadb:11.4.14"
+      },
+      "variables": {
+        "MARIADB_DATABASE": {
+          "defaultValue": "yourls",
+          "description": "Initial database name.",
+          "isOptional": false
+        },
+        "MARIADB_USER": {
+          "defaultValue": "yourls",
+          "description": "Application database user.",
+          "isOptional": false
+        },
+        "MARIADB_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated application database password.",
+          "isOptional": false
+        },
+        "MARIADB_ROOT_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database administrator password.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for MariaDB to shut down cleanly on redeploy",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "d8a9fa4b-5b36-4768-aabd-89def8a2e005": {
+          "mountPath": "/var/lib/mysql"
+        }
+      }
+    }
+  }
+}

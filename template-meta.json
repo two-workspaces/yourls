@@ -1,0 +1,7 @@
+{
+  "name": "URL Shortener | YOURLS",
+  "short_name": "URL Shortener",
+  "description": "Self-hosted short links, custom aliases, click analytics and a private API",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/YOURLS/YOURLS/1.10.6/images/yourls-logo.svg"
+}
